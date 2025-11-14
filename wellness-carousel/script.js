@@ -1,8 +1,9 @@
 import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
 import { CustomEase } from "gsap/CustomEase";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-gsap.registerPlugin(SplitText, CustomEase);
+gsap.registerPlugin(SplitText, CustomEase, ScrollTrigger);
 
 CustomEase.create(
   "hop",
@@ -11,24 +12,20 @@ CustomEase.create(
 
 const carouselSlides = [
   {
-    title: "You're leaving money on the table",
-    image: "/carousel/slide-img-1.jpg",
+    title: "Transform Your Wellness Business",
+    image: "/wellness/1.PNG",
   },
   {
-    title: "See exactly where your money goes",
-    image: "/carousel/slide-img-2.jpg",
+    title: "See Every Revenue Opportunity",
+    image: "/wellness/2.PNG",
   },
   {
-    title: "Empty slots = lost revenue",
-    image: "/carousel/slide-img-3.jpg",
+    title: "Know What Your Time Is Worth",
+    image: "/wellness/3.PNG",
   },
   {
-    title: "Know what your time is worth",
-    image: "/carousel/slide-img-4.jpg",
-  },
-  {
-    title: "Your dashboard. Your data. Your profits.",
-    image: "/carousel/slide-img-5.jpg",
+    title: "Your Dashboard. Your Data. Your Profits.",
+    image: "/wellness/4.PNG",
   },
 ];
 
@@ -136,9 +133,10 @@ function updateActiveTextSlide() {
       gsap.to(words, {
         filter: "blur(75px)",
         opacity: 0,
-        duration: 2.5,
-        ease: "power1.out",
+        duration: 2,
+        ease: "power2.out",
         overwrite: true,
+        stagger: 0.02,
       });
     }
   });
@@ -148,9 +146,10 @@ function updateActiveTextSlide() {
   gsap.to(currentWords, {
     filter: "blur(0px)",
     opacity: 1,
-    duration: 2,
+    duration: 2.2,
     ease: "power3.out",
     overwrite: true,
+    stagger: 0.03,
     onComplete: () => {
       gsap.set(currentWords, {
         filter: "blur(0px)",
@@ -177,17 +176,29 @@ function animateSlide(direction) {
 
   gsap.set(newSlideImg, {
     x: direction === "left" ? -slideOffset : slideOffset,
+    scale: 1.2,
+    rotation: direction === "left" ? -5 : 5,
   });
 
   newSlideImgContainer.appendChild(newSlideImg);
   carouselImages.appendChild(newSlideImgContainer);
 
-  gsap.to(currentSlideImage, {
-    x: direction === "left" ? slideOffset : -slideOffset,
-    duration: 1.5,
-    ease: "hop",
+  // Animate out current image with scale and fade
+  gsap.to(currentSlide, {
+    opacity: 0,
+    duration: 1.2,
+    ease: "power2.inOut",
   });
 
+  gsap.to(currentSlideImage, {
+    x: direction === "left" ? slideOffset * 0.5 : -slideOffset * 0.5,
+    scale: 0.9,
+    rotation: direction === "left" ? 3 : -3,
+    duration: 1.8,
+    ease: "power3.inOut",
+  });
+
+  // Improved clip-path animation with perspective effect
   gsap.fromTo(
     newSlideImgContainer,
     {
@@ -195,11 +206,13 @@ function animateSlide(direction) {
         direction === "left"
           ? "polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%)"
           : "polygon(100% 0%, 100% 0%, 100% 100%, 100% 100%)",
+      opacity: 0,
     },
     {
       clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
-      duration: 1.5,
-      ease: "hop",
+      opacity: 1,
+      duration: 1.8,
+      ease: "power3.inOut",
       onComplete: () => {
         cleanupCarouselSlides();
         isAnimating = false;
@@ -207,10 +220,13 @@ function animateSlide(direction) {
     }
   );
 
+  // Animate in new image with scale and rotation
   gsap.to(newSlideImg, {
     x: 0,
-    duration: 1.5,
-    ease: "hop",
+    scale: 1,
+    rotation: 0,
+    duration: 1.8,
+    ease: "power3.inOut",
   });
 
   updateActiveTextSlide();
@@ -225,4 +241,55 @@ function cleanupCarouselSlides() {
   }
 }
 
-document.addEventListener("DOMContentLoaded", initCarousel);
+// Sticky Features Animation
+function initStickyFeatures() {
+  const cards = gsap.utils.toArray(".feature-card");
+
+  if (cards.length === 0) return;
+
+  // Pin the intro section while cards animate
+  ScrollTrigger.create({
+    trigger: cards[0],
+    start: "top 35%",
+    endTrigger: cards[cards.length - 1],
+    end: "top 30%",
+    pin: ".features-intro",
+    pinSpacing: false,
+  });
+
+  // Animate each card
+  cards.forEach((card, index) => {
+    const isLastCard = index === cards.length - 1;
+    const cardInner = card.querySelector(".feature-card-inner");
+
+    if (!isLastCard) {
+      // Pin each card except the last one
+      ScrollTrigger.create({
+        trigger: card,
+        start: "top 35%",
+        endTrigger: ".features-outro",
+        end: "top 65%",
+        pin: true,
+        pinSpacing: false,
+      });
+
+      // Animate card moving up
+      gsap.to(cardInner, {
+        y: `-${(cards.length - index) * 14}vh`,
+        ease: "none",
+        scrollTrigger: {
+          trigger: card,
+          start: "top 35%",
+          endTrigger: ".features-outro",
+          end: "top 65%",
+          scrub: true,
+        },
+      });
+    }
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  initCarousel();
+  initStickyFeatures();
+});
