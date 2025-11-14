@@ -13,19 +13,19 @@ CustomEase.create(
 const carouselSlides = [
   {
     title: "Transform Your Wellness Business",
-    image: "/wellness/1.PNG",
+    image: "/ubushi-deck/wellness/1.PNG",
   },
   {
     title: "See Every Revenue Opportunity",
-    image: "/wellness/2.PNG",
+    image: "/ubushi-deck/wellness/2.PNG",
   },
   {
     title: "Know What Your Time Is Worth",
-    image: "/wellness/3.PNG",
+    image: "/ubushi-deck/wellness/3.PNG",
   },
   {
     title: "Your Dashboard. Your Data. Your Profits.",
-    image: "/wellness/4.PNG",
+    image: "/ubushi-deck/wellness/4.PNG",
   },
 ];
 
@@ -114,48 +114,26 @@ function bindCarouselControls() {
 }
 
 function initFirstSlide() {
-  const initialSlideWords = carouselTextElements[0].querySelectorAll(".word");
-  gsap.to(initialSlideWords, {
-    filter: "blur(0px)",
-    opacity: 1,
-    duration: 2,
-    ease: "power3.out",
+  // Mostrar solo la primera slide
+  carouselTextElements.forEach((slide, index) => {
+    if (index === 0) {
+      slide.style.display = 'flex';
+      slide.style.opacity = '1';
+    } else {
+      slide.style.display = 'none';
+    }
   });
 }
 
 function updateActiveTextSlide() {
-  gsap.killTweensOf(".word");
-
+  // Hacer visible solo el texto de la slide activa
   carouselTextElements.forEach((slide, index) => {
-    const words = slide.querySelectorAll(".word");
-
-    if (index !== currentIndex) {
-      gsap.to(words, {
-        filter: "blur(75px)",
-        opacity: 0,
-        duration: 2,
-        ease: "power2.out",
-        overwrite: true,
-        stagger: 0.02,
-      });
+    if (index === currentIndex) {
+      slide.style.display = 'flex';
+      slide.style.opacity = '1';
+    } else {
+      slide.style.display = 'none';
     }
-  });
-
-  const currentWords =
-    carouselTextElements[currentIndex].querySelectorAll(".word");
-  gsap.to(currentWords, {
-    filter: "blur(0px)",
-    opacity: 1,
-    duration: 2.2,
-    ease: "power3.out",
-    overwrite: true,
-    stagger: 0.03,
-    onComplete: () => {
-      gsap.set(currentWords, {
-        filter: "blur(0px)",
-        opacity: 1,
-      });
-    },
   });
 }
 
