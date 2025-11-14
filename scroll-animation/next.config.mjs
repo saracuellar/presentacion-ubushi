@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: 'export',
-  basePath: '/ubushi-deck/scroll',
+  // output: 'export',
+  // basePath: '/ubushi-deck/scroll',
   images: {
     unoptimized: true,
   },

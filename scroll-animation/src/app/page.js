@@ -205,26 +205,6 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="pricing-section">
-                <h2>Two ways to run this</h2>
-
-                <div className="pricing-cards">
-                  <div className="pricing-card">
-                    <h3>Standard</h3>
-                    <div className="price">$5,000</div>
-                    <p>Booking system, analytics dashboard, automated reminders, custom website. You handle payments your way.</p>
-                    <p className="perfect-for">Perfect for spas where customers prefer traditional payment methods.</p>
-                  </div>
-
-                  <div className="pricing-card premium">
-                    <h3>Premium</h3>
-                    <div className="price">$20,000</div>
-                    <p>Everything above, plus instant online payments. Money hits your account in 2 days. No chasing payments.</p>
-                    <p className="perfect-for">Includes deposits, tips, gift cards, customer portal. No-shows drop to near zero.</p>
-                  </div>
-                </div>
-              </div>
-
               <div className="cta-section">
                 <h2>The question isn't whether you're losing money.</h2>
                 <p className="cta-text">You are. The question is: do you want to know how much, and what to do about it?</p>

@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Bree+Serif&display=swap');
+
 * {
   margin: 0;
   padding: 0;
@@ -10,8 +12,9 @@ html,
 body {
   width: 100vw;
   height: 1000vh;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  color: #fff;
+  font-family: 'Bree Serif', serif;
+  color: #F5E6D3;
+  background-color: #0D0D0D;
 }
 
 section {
@@ -26,13 +29,13 @@ h1 {
 }
 
 h1 span {
-  color: #6e6e6e;
+  color: #C6A667;
 }
 
 p {
   font-size: 16px;
   font-weight: 500;
-  color: #555555;
+  color: #F5E6D3;
   text-align: justify;
   line-height: 130%;
 }
@@ -48,14 +51,14 @@ img {
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: #ffffff;
+  background-color: #F5E6D3;
   padding: 4rem 2rem;
   min-height: 100vh;
   height: auto;
 }
 
 .about p {
-  color: #333;
+  color: #0D0D0D;
 }
 
 .content-section {
@@ -67,7 +70,7 @@ img {
 .content-section h2 {
   font-size: 3rem;
   font-weight: 700;
-  color: #1a1a1a;
+  color: #0D0D0D;
   margin-bottom: 3rem;
   text-align: center;
   letter-spacing: -0.02em;
@@ -81,27 +84,28 @@ img {
 }
 
 .feature {
-  background: white;
+  background: #C6A667;
   padding: 2rem;
   border-radius: 12px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+  box-shadow: 0 4px 6px rgba(13, 13, 13, 0.1);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid rgba(13, 13, 13, 0.1);
 }
 
 .feature:hover {
   transform: translateY(-5px);
-  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 8px 15px rgba(13, 13, 13, 0.15);
 }
 
 .feature h3 {
   font-size: 1.5rem;
-  color: #1a1a1a;
+  color: #0D0D0D;
   margin-bottom: 1rem;
   font-weight: 600;
 }
 
 .feature p {
-  color: #555;
+  color: #0D0D0D;
   line-height: 1.6;
   font-size: 1rem;
 }
@@ -119,11 +123,12 @@ img {
 }
 
 .pricing-card {
-  background: white;
+  background: #C6A667;
   padding: 3rem 2rem;
   border-radius: 16px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+  box-shadow: 0 4px 6px rgba(13, 13, 13, 0.1);
   transition: transform 0.3s ease;
+  border: 1px solid rgba(13, 13, 13, 0.15);
 }
 
 .pricing-card:hover {
@@ -131,31 +136,32 @@ img {
 }
 
 .pricing-card.premium {
-  background: #000000;
-  color: white;
+  background: #0D0D0D;
+  color: #F5E6D3;
+  border: 2px solid #C6A667;
 }
 
 .pricing-card.premium h3,
 .pricing-card.premium .price,
 .pricing-card.premium p {
-  color: white;
+  color: #F5E6D3;
 }
 
 .pricing-card h3 {
   font-size: 1.8rem;
-  color: #1a1a1a;
+  color: #0D0D0D;
   margin-bottom: 1rem;
 }
 
 .pricing-card .price {
   font-size: 3rem;
   font-weight: 700;
-  color: #000000;
+  color: #0D0D0D;
   margin: 1rem 0;
 }
 
 .pricing-card p {
-  color: #555;
+  color: #0D0D0D;
   line-height: 1.6;
   margin: 1rem 0;
 }
@@ -171,32 +177,32 @@ img {
   text-align: center;
   margin-top: 6rem;
   padding: 4rem 2rem;
-  background: #000000;
+  background: #EBDCC9;
   border-radius: 20px;
-  color: white;
+  color: #0D0D0D;
 }
 
 .cta-section h2 {
-  color: white;
+  color: #0D0D0D;
   font-size: 2.5rem;
   margin-bottom: 1.5rem;
 }
 
 .cta-text {
   font-size: 1.3rem;
-  color: white;
+  color: #0D0D0D;
   margin-bottom: 2rem;
   font-weight: 500;
 }
 
 .timeline {
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(58, 58, 58, 0.9);
   font-size: 1.1rem;
   margin-top: 2rem;
 }
 
 .sticky {
-  background-color: #161616;
+  background-color: #0D0D0D;
 }
 
 .hand-container {
@@ -219,7 +225,7 @@ img {
   position: absolute;
   width: 5.5%;
   height: 52.75%;
-  background-color: rgb(238, 238, 238);
+  background-color: #C6A667;
   border-radius: 1000px;
   will-change: transform;
   overflow: hidden;
@@ -259,7 +265,7 @@ img {
 
 .website-content .tagline {
   font-size: 2vw;
-  color: #888;
+  color: #C6A667;
   margin-top: 1rem;
 }
 
