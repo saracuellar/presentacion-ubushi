@@ -1,222 +1,180 @@
 import gsap from "gsap";
-import { SplitText } from "gsap/SplitText";
-import { CustomEase } from "gsap/CustomEase";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Lenis from "lenis";
 
-gsap.registerPlugin(SplitText, CustomEase, ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger);
 
-CustomEase.create(
-  "hop",
-  "M0,0 C0.071,0.505 0.192,0.726 0.318,0.852 0.45,0.984 0.504,1 1,1"
-);
+// Initialize Lenis smooth scroll
+const lenis = new Lenis();
+lenis.on("scroll", ScrollTrigger.update);
+gsap.ticker.add((time) => {
+  lenis.raf(time * 1000);
+});
+gsap.ticker.lagSmoothing(0);
 
-const carouselSlides = [
-  {
-    title: "Transform Your Wellness Business",
-    image: "/ubushi-deck/wellness/1.PNG",
-  },
-  {
-    title: "See Every Revenue Opportunity",
-    image: "/ubushi-deck/wellness/2.PNG",
-  },
-  {
-    title: "Know What Your Time Is Worth",
-    image: "/ubushi-deck/wellness/3.PNG",
-  },
-  {
-    title: "Your Dashboard. Your Data. Your Profits.",
-    image: "/ubushi-deck/wellness/4.PNG",
-  },
-];
+// Hero Card Flip Animation
+function initHeroCardAnimation() {
+  const cardContainer = document.querySelector(".card-container");
+  const heroHeader = document.querySelector(".hero-header h1");
 
-let carousel, carouselImages, prevBtn, nextBtn;
+  if (!cardContainer || !heroHeader) return;
 
-let currentIndex = 0;
-let carouselTextElements = [];
-let splitTextInstances = [];
-let isAnimating = false;
-let slideOffset = 500;
+  let isGapAnimationCompleted = false;
+  let isFlipAnimationCompleted = false;
 
-function initCarousel() {
-  carousel = document.querySelector(".carousel");
-  carouselImages = document.querySelector(".carousel-images");
-  prevBtn = document.querySelector(".prev-btn");
-  nextBtn = document.querySelector(".next-btn");
+  const mm = gsap.matchMedia();
 
-  createCarouselTitles();
-  createInitialSlide();
-  bindCarouselControls();
-  setSlideOffset();
-
-  window.addEventListener("resize", setSlideOffset);
-
-  document.fonts.ready.then(() => {
-    splitTitles();
-    initFirstSlide();
-  });
-}
-
-function setSlideOffset() {
-  slideOffset = window.innerWidth < 1000 ? 100 : 500;
-}
-
-function createCarouselTitles() {
-  carouselSlides.forEach((slide) => {
-    const slideTitleContainer = document.createElement("div");
-    slideTitleContainer.classList.add("slide-title-container");
-
-    const slideTitle = document.createElement("h1");
-    slideTitle.classList.add("title");
-    slideTitle.textContent = slide.title;
-
-    slideTitleContainer.appendChild(slideTitle);
-    carousel.appendChild(slideTitleContainer);
-
-    carouselTextElements.push(slideTitleContainer);
-  });
-}
-
-function createInitialSlide() {
-  const initialSlideImgContainer = document.createElement("div");
-  initialSlideImgContainer.classList.add("img");
-
-  const initialSlideImg = document.createElement("img");
-  initialSlideImg.src = carouselSlides[0].image;
-
-  initialSlideImgContainer.appendChild(initialSlideImg);
-  carouselImages.appendChild(initialSlideImgContainer);
-}
-
-function splitTitles() {
-  carouselTextElements.forEach((slide) => {
-    const slideTitle = slide.querySelector(".title");
-    const splitText = new SplitText(slideTitle, {
-      type: "words",
-      wordsClass: "word",
-    });
-    splitTextInstances.push(splitText);
-  });
-}
-
-function bindCarouselControls() {
-  nextBtn.addEventListener("click", () => {
-    if (isAnimating) return;
-    currentIndex = (currentIndex + 1) % carouselSlides.length;
-    animateSlide("right");
+  mm.add("(max-width: 999px)", () => {
+    document
+      .querySelectorAll(".card, .card-container, .hero-header h1")
+      .forEach((el) => (el.style = ""));
+    return {};
   });
 
-  prevBtn.addEventListener("click", () => {
-    if (isAnimating) return;
-    currentIndex =
-      (currentIndex - 1 + carouselSlides.length) % carouselSlides.length;
-    animateSlide("left");
-  });
-}
+  mm.add("(min-width: 1000px)", () => {
+    // Set initial states
+    gsap.set(heroHeader, { y: 40, opacity: 0 });
+    gsap.set(cardContainer, { gap: "0px" });
+    gsap.set("#card-1", { borderRadius: "20px 0 0 20px" });
+    gsap.set("#card-2", { borderRadius: "0px" });
+    gsap.set("#card-3", { borderRadius: "0 20px 20px 0" });
+    gsap.set(".card", { rotationY: 0, y: 0, rotationZ: 0 });
 
-function initFirstSlide() {
-  // Mostrar solo la primera slide
-  carouselTextElements.forEach((slide, index) => {
-    if (index === 0) {
-      slide.style.display = 'flex';
-      slide.style.opacity = '1';
-    } else {
-      slide.style.display = 'none';
-    }
-  });
-}
+    ScrollTrigger.create({
+      trigger: ".hero-section",
+      start: "top top",
+      end: `+=${window.innerHeight * 4}px`,
+      scrub: 1,
+      pin: true,
+      pinSpacing: true,
+      onUpdate: (self) => {
+        const progress = self.progress;
 
-function updateActiveTextSlide() {
-  // Hacer visible solo el texto de la slide activa
-  carouselTextElements.forEach((slide, index) => {
-    if (index === currentIndex) {
-      slide.style.display = 'flex';
-      slide.style.opacity = '1';
-    } else {
-      slide.style.display = 'none';
-    }
-  });
-}
+        // Header fade in animation
+        if (progress >= 0.1 && progress <= 0.25) {
+          const headerProgress = gsap.utils.mapRange(0.1, 0.25, 0, 1, progress);
+          const yValue = gsap.utils.mapRange(0, 1, 40, 0, headerProgress);
+          const opacityValue = gsap.utils.mapRange(0, 1, 0, 1, headerProgress);
 
-function animateSlide(direction) {
-  if (isAnimating) return;
-  isAnimating = true;
+          gsap.set(heroHeader, {
+            y: yValue,
+            opacity: opacityValue,
+          });
+        } else if (progress < 0.1) {
+          gsap.set(heroHeader, { y: 40, opacity: 0 });
+        } else if (progress > 0.25) {
+          gsap.set(heroHeader, { y: 0, opacity: 1 });
+        }
 
-  setSlideOffset();
+        // Card container width animation
+        if (progress <= 0.25) {
+          const widthPercentage = gsap.utils.mapRange(0, 0.25, 75, 60, progress);
+          gsap.set(cardContainer, { width: `${widthPercentage}%` });
+        } else {
+          gsap.set(cardContainer, { width: "60%" });
+        }
 
-  const currentSlide = carouselImages.querySelector(".img:last-child");
-  const currentSlideImage = currentSlide.querySelector("img");
+        // Card separation animation
+        if (progress >= 0.35 && !isGapAnimationCompleted) {
+          gsap.to(cardContainer, {
+            gap: "20px",
+            duration: 0.6,
+            ease: "power2.out",
+            overwrite: true,
+          });
 
-  const newSlideImgContainer = document.createElement("div");
-  newSlideImgContainer.classList.add("img");
+          gsap.to(["#card-1", "#card-2", "#card-3"], {
+            borderRadius: "20px",
+            duration: 0.6,
+            ease: "power2.out",
+            overwrite: true,
+          });
 
-  const newSlideImg = document.createElement("img");
-  newSlideImg.src = carouselSlides[currentIndex].image;
+          isGapAnimationCompleted = true;
+        } else if (progress < 0.35 && isGapAnimationCompleted) {
+          gsap.to(cardContainer, {
+            gap: "0px",
+            duration: 0.6,
+            ease: "power2.out",
+            overwrite: true,
+          });
 
-  gsap.set(newSlideImg, {
-    x: direction === "left" ? -slideOffset : slideOffset,
-    scale: 1.2,
-    rotation: direction === "left" ? -5 : 5,
-  });
+          gsap.to("#card-1", {
+            borderRadius: "20px 0 0 20px",
+            duration: 0.6,
+            ease: "power2.out",
+            overwrite: true,
+          });
 
-  newSlideImgContainer.appendChild(newSlideImg);
-  carouselImages.appendChild(newSlideImgContainer);
+          gsap.to("#card-2", {
+            borderRadius: "0px",
+            duration: 0.6,
+            ease: "power2.out",
+            overwrite: true,
+          });
 
-  // Animate out current image with scale and fade
-  gsap.to(currentSlide, {
-    opacity: 0,
-    duration: 1.2,
-    ease: "power2.inOut",
-  });
+          gsap.to("#card-3", {
+            borderRadius: "0 20px 20px 0",
+            duration: 0.6,
+            ease: "power2.out",
+            overwrite: true,
+          });
 
-  gsap.to(currentSlideImage, {
-    x: direction === "left" ? slideOffset * 0.5 : -slideOffset * 0.5,
-    scale: 0.9,
-    rotation: direction === "left" ? 3 : -3,
-    duration: 1.8,
-    ease: "power3.inOut",
-  });
+          isGapAnimationCompleted = false;
+        }
 
-  // Improved clip-path animation with perspective effect
-  gsap.fromTo(
-    newSlideImgContainer,
-    {
-      clipPath:
-        direction === "left"
-          ? "polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%)"
-          : "polygon(100% 0%, 100% 0%, 100% 100%, 100% 100%)",
-      opacity: 0,
-    },
-    {
-      clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
-      opacity: 1,
-      duration: 1.8,
-      ease: "power3.inOut",
-      onComplete: () => {
-        cleanupCarouselSlides();
-        isAnimating = false;
+        // Card flip animation
+        if (progress >= 0.7 && !isFlipAnimationCompleted) {
+          // First flip all cards
+          gsap.to(".card", {
+            rotationY: 180,
+            duration: 0.8,
+            ease: "power2.inOut",
+            stagger: 0.15,
+            overwrite: true,
+          });
+
+          // Then apply the tilt and movement to side cards (without conflicting with rotationY)
+          gsap.to("#card-1", {
+            y: 30,
+            duration: 0.8,
+            ease: "power2.inOut",
+            overwrite: "auto",
+          });
+
+          gsap.to("#card-3", {
+            y: 30,
+            duration: 0.8,
+            ease: "power2.inOut",
+            overwrite: "auto",
+          });
+
+          isFlipAnimationCompleted = true;
+        } else if (progress < 0.7 && isFlipAnimationCompleted) {
+          // Flip back all cards
+          gsap.to(".card", {
+            rotationY: 0,
+            duration: 0.8,
+            ease: "power2.inOut",
+            stagger: -0.15,
+            overwrite: true,
+          });
+
+          // Reset side cards position
+          gsap.to(["#card-1", "#card-3"], {
+            y: 0,
+            duration: 0.8,
+            ease: "power2.inOut",
+            overwrite: "auto",
+          });
+
+          isFlipAnimationCompleted = false;
+        }
       },
-    }
-  );
+    });
 
-  // Animate in new image with scale and rotation
-  gsap.to(newSlideImg, {
-    x: 0,
-    scale: 1,
-    rotation: 0,
-    duration: 1.8,
-    ease: "power3.inOut",
+    return () => {};
   });
-
-  updateActiveTextSlide();
-}
-
-function cleanupCarouselSlides() {
-  const imgElements = carouselImages.querySelectorAll(".img");
-  if (imgElements.length > 1) {
-    for (let i = 0; i < imgElements.length - 1; i++) {
-      imgElements[i].remove();
-    }
-  }
 }
 
 // Sticky Features Animation
@@ -268,6 +226,17 @@ function initStickyFeatures() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  initCarousel();
+  initHeroCardAnimation();
   initStickyFeatures();
+
+  // Handle resize
+  let resizeTimer;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
+      initHeroCardAnimation();
+      initStickyFeatures();
+    }, 250);
+  });
 });
