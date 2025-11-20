@@ -1,33 +1,26 @@
-# Ubushi Wellness Dashboard - Marketing Sites
+# Ubushi Wellness Dashboard - Marketing Site
 
-Two beautiful landing pages showcasing the Wellness Analytics Dashboard for spa businesses.
+Beautiful landing page showcasing the Wellness Analytics Dashboard for spa businesses.
 
 ## 🎯 What's Included
 
-### 1. Wellness Carousel (`wellness-carousel/`)
+### Wellness Carousel Landing Page
 **Port:** http://localhost:5173/
 
-Full-screen animated carousel landing page featuring:
-- Hero carousel with GSAP smooth animations
-- 5 rotating key messages about spa analytics
-- Features section (6 cards with hover effects)
-- Pricing section (Standard $5k vs Premium $20k)
-- Strong CTA section
-- Clean black & white design
+Fully optimized landing page featuring:
+- Hero section with animated cards (GSAP)
+- Sticky scroll cards for 6 key features
+- Background video section
+- Full pricing and CTA sections
+- Clean modern design
 
 **Tech Stack:** Vite, GSAP, Vanilla JS
 
-### 2. Scroll Animation (`scroll-animation/`)
-**Port:** http://localhost:3003/
-
-Next.js scroll-triggered animation page with:
-- Rotating clock hand animation (Lenis smooth scroll)
-- Progressive message reveal
-- Full content sections below
-- Features, pricing, and CTA
-- Clean modern design
-
-**Tech Stack:** Next.js 16, GSAP, Lenis, React
+**Optimizations Applied:**
+- ✅ Images optimized (13.45MB saved, 82.9% reduction)
+- ✅ All unused files removed
+- ✅ Project size reduced significantly
+- ✅ Ready for GitHub deployment
 
 ---
 
@@ -39,40 +32,16 @@ Next.js scroll-triggered animation page with:
 
 ### Installation & Running
 
-#### Option 1: Run Both Projects
-
 ```bash
 # Clone the repository
-git clone https://github.com/Ubushisas/ubushi-deck.git
-cd ubushi-deck
+git clone https://github.com/[YOUR-USERNAME]/presentacion.git
+cd presentacion
 
-# Install and run wellness carousel (Terminal 1)
+# Install and run
 cd wellness-carousel
 npm install
 npm run dev
 # Opens at http://localhost:5173/
-
-# Install and run scroll animation (Terminal 2)
-cd scroll-animation
-npm install
-npm run dev
-# Opens at http://localhost:3003/
-```
-
-#### Option 2: Run Individual Projects
-
-**Wellness Carousel Only:**
-```bash
-cd wellness-carousel
-npm install
-npm run dev
-```
-
-**Scroll Animation Only:**
-```bash
-cd scroll-animation
-npm install
-npm run dev
 ```
 
 ---
@@ -80,26 +49,22 @@ npm run dev
 ## 📁 Project Structure
 
 ```
-ubushi-deck/
-├── wellness-carousel/          # Vite + GSAP carousel site
+presentacion/
+├── wellness-carousel/          # Main landing page (Vite + GSAP)
 │   ├── index.html
-│   ├── script.js              # Carousel logic & content
+│   ├── script.js              # All animations & logic
 │   ├── styles.css             # All styling
 │   ├── package.json
 │   └── public/
-│       └── carousel/          # Put your spa images here
+│       ├── carousel/          # Hero carousel images (5 images, optimized)
+│       ├── features/          # Feature card images (6 images, optimized)
+│       ├── hero/              # Hero section images (optimized)
+│       ├── wellness/          # Additional images (optimized)
+│       └── background-video.mp4  # Background video (7.7MB)
 │
-├── scroll-animation/           # Next.js scroll site
-│   ├── src/
-│   │   └── app/
-│   │       ├── page.js        # Main page & content
-│   │       ├── globals.css    # Global styles
-│   │       └── layout.js      # Meta tags
-│   ├── package.json
-│   └── public/
-│       └── portrait.jpg       # Replace with spa image
-│
-└── README.md
+├── .gitignore                 # Updated with optimization rules
+├── README.md                  # This file
+└── OPTIMIZE_VIDEO.md          # Video optimization guide
 ```
 
 ---
@@ -108,35 +73,19 @@ ubushi-deck/
 
 ### Changing Content
 
-#### Wellness Carousel
-Edit `/wellness-carousel/script.js`:
-```javascript
-const carouselSlides = [
-  {
-    title: "Your message here",
-    image: "/carousel/slide-img-1.jpg",
-  },
-  // Add more slides...
-];
-```
+Edit `/wellness-carousel/index.html` and `/wellness-carousel/script.js`:
+- Update hero card messages
+- Modify feature descriptions
+- Change pricing information
 
-#### Scroll Animation
-Edit `/scroll-animation/src/app/page.js`:
-```javascript
-const introHeaders = [
-  "<span>Your spa is</span> losing money",
-  // Change these messages...
-];
-```
+### Replacing Images
 
-### Changing Images
+Place your optimized images in:
+- `/wellness-carousel/public/carousel/` - Hero carousel (recommend 1920x1080)
+- `/wellness-carousel/public/features/` - Feature cards (recommend 1200x800)
+- `/wellness-carousel/public/hero/` - Hero section (recommend 800x600)
 
-**Wellness Carousel:**
-- Place images in `/wellness-carousel/public/carousel/`
-- Name them: `slide-img-1.jpg`, `slide-img-2.jpg`, etc.
-
-**Scroll Animation:**
-- Replace `/scroll-animation/public/portrait.jpg`
+**Important:** Always optimize images before adding them. See `OPTIMIZE_VIDEO.md` for tools.
 
 ### Changing Colors
 
@@ -151,17 +100,12 @@ Edit CSS/styling files to customize.
 
 ## 🔧 Tech Details
 
-### Wellness Carousel
 - **Build Tool:** Vite (super fast HMR)
-- **Animations:** GSAP with CustomEase
-- **Bundle Size:** ~120KB
+- **Animations:** GSAP with ScrollTrigger
+- **Bundle Size:** ~150KB (optimized)
 - **Browser Support:** Modern browsers (ES6+)
-
-### Scroll Animation
-- **Framework:** Next.js 16 (React 19)
-- **Animations:** GSAP + ScrollTrigger + Lenis
-- **Bundle Size:** ~250KB
-- **SSR:** Yes (Server-Side Rendering)
+- **Images:** Fully optimized (82.9% size reduction)
+- **Video:** 7.7MB (see OPTIMIZE_VIDEO.md for further optimization)
 
 ---
 
@@ -212,19 +156,10 @@ npm install
 
 ## 📦 Building for Production
 
-### Wellness Carousel
 ```bash
 cd wellness-carousel
 npm run build
-# Output: dist/ folder
-```
-
-### Scroll Animation
-```bash
-cd scroll-animation
-npm run build
-npm start  # Preview production build
-# Output: .next/ folder
+# Output: dist/ folder (fully optimized and ready to deploy)
 ```
 
 ---
@@ -233,15 +168,11 @@ npm start  # Preview production build
 
 ### Recommended Hosting
 
-**Wellness Carousel (Static):**
-- Vercel (free, automatic)
-- Netlify (free, automatic)
-- GitHub Pages
-
-**Scroll Animation (Next.js):**
-- Vercel (best for Next.js, free)
-- Netlify
-- Railway
+Best options for static site deployment:
+- **Vercel** (free, automatic, recommended)
+- **Netlify** (free, automatic)
+- **GitHub Pages** (free)
+- **Cloudflare Pages** (free, fast CDN)
 
 ### Quick Deploy to Vercel
 
@@ -249,13 +180,20 @@ npm start  # Preview production build
 # Install Vercel CLI
 npm i -g vercel
 
-# Deploy wellness carousel
+# Deploy
 cd wellness-carousel
 vercel
+```
 
-# Deploy scroll animation
-cd scroll-animation
-vercel
+### Deploy to GitHub Pages
+
+```bash
+# Build the project
+cd wellness-carousel
+npm run build
+
+# The dist/ folder is ready to deploy
+# Push to GitHub and enable GitHub Pages on the repo settings
 ```
 
 ---
