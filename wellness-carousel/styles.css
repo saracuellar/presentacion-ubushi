@@ -217,10 +217,26 @@ footer {
 }
 
 .card-front img {
-  width: 100%;
+  width: 300%;
   height: 100%;
   object-fit: cover;
   display: block;
+  object-position: left center;
+}
+
+#card-1 .card-front img {
+  object-position: left center;
+  margin-left: 0;
+}
+
+#card-2 .card-front img {
+  object-position: center center;
+  margin-left: -100%;
+}
+
+#card-3 .card-front img {
+  object-position: right center;
+  margin-left: -200%;
 }
 
 .card-back {
@@ -269,14 +285,22 @@ footer {
 .features-outro {
   position: relative;
   width: 100vw;
-  min-height: 100vh;
+  height: 100vh;
   padding: 4rem 2rem;
-  background-color: #EDEDED;
+  background-color: #1A1A1A;
+  color: #EDEDED;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
   z-index: 10;
+  text-align: center;
+}
+
+.features-intro h1 {
+  font-size: 5rem;
+  font-weight: 700;
+  color: #EDEDED;
 }
 
 .features-outro-video {
@@ -303,135 +327,127 @@ footer {
   z-index: 1;
 }
 
-.features-intro h2,
-.features-outro h2 {
+.features-outro h1 {
   position: relative;
-  font-size: 3.6rem;
+  font-size: 5rem;
   font-weight: 700;
-  color: #1A1A1A;
+  color: #EDEDED;
   text-align: center;
   max-width: 1000px;
   line-height: 1.1;
   margin: 0;
   z-index: 2;
-  text-shadow: 2px 2px 8px rgba(26, 26, 26, 0.8);
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
 }
 
-/* Features Section - Sticky Cards */
-.features-cards {
-  position: relative;
-}
-
-.feature-card {
+/* Sticky Cards Animation */
+.sticky-cards {
   position: relative;
   width: 100%;
+  height: 100%;
+  background-color: #1A1A1A;
 }
 
-.feature-card-inner {
+.sticky-card {
   position: relative;
+  width: 100%;
+  height: 100vh;
+  background-color: #EDEDED;
+  color: #1A1A1A;
+  padding: 1.5rem;
+  display: flex;
+  gap: 3rem;
   will-change: transform;
+}
+
+.sticky-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
-  min-height: 100vh;
-  padding: 6rem 4rem;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6rem;
-  align-items: center;
-  justify-items: start;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  opacity: var(--after-opacity, 0);
+  transition: opacity 0.1s ease;
+  pointer-events: none;
+  z-index: 2;
 }
 
-.feature-card-content {
-  padding: 2rem;
-  max-width: 600px;
+.sticky-card-index {
+  flex: 2;
+  display: flex;
+  align-items: flex-start;
+  padding-top: 1.5rem;
 }
 
-.feature-card-content h3 {
-  font-size: 2.7rem;
-  font-weight: 700;
-  margin-bottom: 2rem;
+.sticky-card-index h1 {
+  font-size: 7rem;
+  font-weight: 300;
+  letter-spacing: -0.35rem;
   line-height: 1.1;
+  color: #1A1A1A;
 }
 
-.feature-card-content p {
-  font-size: 1.35rem;
-  line-height: 1.6;
-  text-transform: none;
-  font-weight: 500;
+.sticky-card-content {
+  flex: 4;
+  padding-top: 1.5rem;
 }
 
-.feature-card-image {
+.sticky-card-content-wrapper {
+  width: 75%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.sticky-card-header {
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1.1;
   width: 100%;
-  max-width: 550px;
-  height: auto;
-  aspect-ratio: 16/10;
-  border-radius: 24px;
-  overflow: hidden;
-  box-shadow: 0 20px 60px rgba(26, 26, 26, 0.25);
-  justify-self: end;
+  color: #1A1A1A;
 }
 
-.feature-card-image img {
+.sticky-card-img {
+  width: 90%;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.sticky-card-img img {
+  aspect-ratio: 5/3;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 1;
-  border-radius: 24px;
 }
 
-/* Individual card colors */
-#card-1 .feature-card-inner {
-  background-color: #4A6FA5;
+.sticky-card-copy {
+  display: flex;
+  gap: 1.5rem;
 }
 
-#card-1 h3,
-#card-1 p {
+.sticky-card-copy-title {
+  flex: 2;
+}
+
+.sticky-card-copy-description {
+  flex: 4;
+}
+
+.sticky-card-copy-title p {
+  text-transform: uppercase;
+  font-weight: 650;
+  font-size: 0.9rem;
   color: #1A1A1A;
 }
 
-#card-2 .feature-card-inner {
-  background-color: #EDEDED;
-}
-
-#card-2 h3,
-#card-2 p {
+.sticky-card-copy-description p {
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.6;
+  text-transform: none;
   color: #1A1A1A;
-}
-
-#card-3 .feature-card-inner {
-  background-color: #FFFFFF;
-}
-
-#card-3 h3,
-#card-3 p {
-  color: #1A1A1A;
-}
-
-#card-4 .feature-card-inner {
-  background-color: #2E2E2E;
-}
-
-#card-4 h3,
-#card-4 p {
-  color: #EDEDED;
-}
-
-#card-5 .feature-card-inner {
-  background-color: #4A6FA5;
-}
-
-#card-5 h3,
-#card-5 p {
-  color: #1A1A1A;
-}
-
-#card-6 .feature-card-inner {
-  background-color: #2E2E2E;
-  align-items: center;
-}
-
-#card-6 h3,
-#card-6 p {
-  color: #EDEDED;
 }
 
 .container {
@@ -649,30 +665,44 @@ footer {
   }
 
   /* Features mobile */
-  .features-intro h2,
-  .features-outro h2 {
-    font-size: 2.25rem;
+  .features-intro h1,
+  .features-outro h1 {
+    font-size: 2.5rem;
   }
 
-  .feature-card-inner {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-    padding: 4rem 2rem;
+  .sticky-card {
+    flex-direction: column;
+    gap: 0;
+    padding: 1.5rem;
   }
 
-  .feature-card-content {
-    padding: 1rem 0;
+  .sticky-card-index {
+    flex: 1;
   }
 
-  .feature-card-content h3 {
-    font-size: 1.8rem;
+  .sticky-card-index h1 {
+    font-size: 3rem;
+    letter-spacing: 0;
   }
 
-  .feature-card-content p {
-    font-size: 1.08rem;
+  .sticky-card-content-wrapper {
+    width: 100%;
   }
 
-  .feature-card-image {
-    height: 300px;
+  .sticky-card-header {
+    font-size: 2rem;
+  }
+
+  .sticky-card-copy {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .sticky-card-copy-title p {
+    font-size: 0.8rem;
+  }
+
+  .sticky-card-copy-description p {
+    font-size: 1rem;
   }
 }

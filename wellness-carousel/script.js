@@ -34,191 +34,160 @@ function initHeroCardAnimation() {
   mm.add("(min-width: 1000px)", () => {
     // Set initial states
     gsap.set(heroHeader, { y: 40, opacity: 0 });
-    gsap.set(cardContainer, { gap: "0px" });
+    gsap.set(cardContainer, { gap: "0px", width: "75%" });
     gsap.set("#card-1", { borderRadius: "20px 0 0 20px" });
     gsap.set("#card-2", { borderRadius: "0px" });
     gsap.set("#card-3", { borderRadius: "0 20px 20px 0" });
     gsap.set(".card", { rotationY: 0, y: 0, rotationZ: 0 });
 
-    ScrollTrigger.create({
-      trigger: ".hero-section",
-      start: "top top",
-      end: `+=${window.innerHeight * 4}px`,
-      scrub: 1,
-      pin: true,
-      pinSpacing: true,
-      onUpdate: (self) => {
-        const progress = self.progress;
-
-        // Header fade in animation
-        if (progress >= 0.1 && progress <= 0.25) {
-          const headerProgress = gsap.utils.mapRange(0.1, 0.25, 0, 1, progress);
-          const yValue = gsap.utils.mapRange(0, 1, 40, 0, headerProgress);
-          const opacityValue = gsap.utils.mapRange(0, 1, 0, 1, headerProgress);
-
-          gsap.set(heroHeader, {
-            y: yValue,
-            opacity: opacityValue,
-          });
-        } else if (progress < 0.1) {
-          gsap.set(heroHeader, { y: 40, opacity: 0 });
-        } else if (progress > 0.25) {
-          gsap.set(heroHeader, { y: 0, opacity: 1 });
-        }
-
-        // Card container width animation
-        if (progress <= 0.25) {
-          const widthPercentage = gsap.utils.mapRange(0, 0.25, 75, 60, progress);
-          gsap.set(cardContainer, { width: `${widthPercentage}%` });
-        } else {
-          gsap.set(cardContainer, { width: "60%" });
-        }
-
-        // Card separation animation
-        if (progress >= 0.35 && !isGapAnimationCompleted) {
-          gsap.to(cardContainer, {
-            gap: "20px",
-            duration: 0.6,
-            ease: "power2.out",
-            overwrite: true,
-          });
-
-          gsap.to(["#card-1", "#card-2", "#card-3"], {
-            borderRadius: "20px",
-            duration: 0.6,
-            ease: "power2.out",
-            overwrite: true,
-          });
-
-          isGapAnimationCompleted = true;
-        } else if (progress < 0.35 && isGapAnimationCompleted) {
-          gsap.to(cardContainer, {
-            gap: "0px",
-            duration: 0.6,
-            ease: "power2.out",
-            overwrite: true,
-          });
-
-          gsap.to("#card-1", {
-            borderRadius: "20px 0 0 20px",
-            duration: 0.6,
-            ease: "power2.out",
-            overwrite: true,
-          });
-
-          gsap.to("#card-2", {
-            borderRadius: "0px",
-            duration: 0.6,
-            ease: "power2.out",
-            overwrite: true,
-          });
-
-          gsap.to("#card-3", {
-            borderRadius: "0 20px 20px 0",
-            duration: 0.6,
-            ease: "power2.out",
-            overwrite: true,
-          });
-
-          isGapAnimationCompleted = false;
-        }
-
-        // Card flip animation
-        if (progress >= 0.7 && !isFlipAnimationCompleted) {
-          // First flip all cards
-          gsap.to(".card", {
-            rotationY: 180,
-            duration: 0.8,
-            ease: "power2.inOut",
-            stagger: 0.15,
-            overwrite: true,
-          });
-
-          // Then apply the tilt and movement to side cards (without conflicting with rotationY)
-          gsap.to("#card-1", {
-            y: 30,
-            duration: 0.8,
-            ease: "power2.inOut",
-            overwrite: "auto",
-          });
-
-          gsap.to("#card-3", {
-            y: 30,
-            duration: 0.8,
-            ease: "power2.inOut",
-            overwrite: "auto",
-          });
-
-          isFlipAnimationCompleted = true;
-        } else if (progress < 0.7 && isFlipAnimationCompleted) {
-          // Flip back all cards
-          gsap.to(".card", {
-            rotationY: 0,
-            duration: 0.8,
-            ease: "power2.inOut",
-            stagger: -0.15,
-            overwrite: true,
-          });
-
-          // Reset side cards position
-          gsap.to(["#card-1", "#card-3"], {
-            y: 0,
-            duration: 0.8,
-            ease: "power2.inOut",
-            overwrite: "auto",
-          });
-
-          isFlipAnimationCompleted = false;
-        }
+    // Create timeline for smooth bidirectional animations
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: ".hero-section",
+        start: "top top",
+        end: `+=${window.innerHeight * 4}px`,
+        scrub: 1,
+        pin: true,
+        pinSpacing: true,
       },
     });
+
+    // Header fade in (0-10% to 10-25%)
+    tl.to(
+      heroHeader,
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.15,
+        ease: "power2.out",
+      },
+      0.1
+    );
+
+    // Card container width (0-25%)
+    tl.to(
+      cardContainer,
+      {
+        width: "60%",
+        duration: 0.25,
+        ease: "power2.out",
+      },
+      0
+    );
+
+    // Card separation (at 35%)
+    tl.to(
+      cardContainer,
+      {
+        gap: "20px",
+        duration: 0.1,
+        ease: "power2.out",
+      },
+      0.35
+    );
+
+    tl.to(
+      "#card-1",
+      {
+        borderRadius: "20px",
+        duration: 0.1,
+        ease: "power2.out",
+      },
+      0.35
+    );
+
+    tl.to(
+      "#card-2",
+      {
+        borderRadius: "20px",
+        duration: 0.1,
+        ease: "power2.out",
+      },
+      0.35
+    );
+
+    tl.to(
+      "#card-3",
+      {
+        borderRadius: "20px",
+        duration: 0.1,
+        ease: "power2.out",
+      },
+      0.35
+    );
+
+    // Card flip animation (at 70%)
+    tl.to(
+      ".card",
+      {
+        rotationY: 180,
+        duration: 0.2,
+        ease: "power2.inOut",
+        stagger: 0.03,
+      },
+      0.7
+    );
+
+    tl.to(
+      "#card-1",
+      {
+        y: 30,
+        duration: 0.2,
+        ease: "power2.inOut",
+      },
+      0.7
+    );
+
+    tl.to(
+      "#card-3",
+      {
+        y: 30,
+        duration: 0.2,
+        ease: "power2.inOut",
+      },
+      0.7
+    );
 
     return () => {};
   });
 }
 
-// Sticky Features Animation
+// Sticky Cards Animation
 function initStickyFeatures() {
-  const cards = gsap.utils.toArray(".feature-card");
+  const stickyCards = document.querySelectorAll(".sticky-card");
 
-  if (cards.length === 0) return;
+  if (stickyCards.length === 0) return;
 
-  // Pin the intro section while cards animate
-  ScrollTrigger.create({
-    trigger: cards[0],
-    start: "top 35%",
-    endTrigger: cards[cards.length - 1],
-    end: "top 30%",
-    pin: ".features-intro",
-    pinSpacing: false,
-  });
-
-  // Animate each card
-  cards.forEach((card, index) => {
-    const isLastCard = index === cards.length - 1;
-    const cardInner = card.querySelector(".feature-card-inner");
-
-    if (!isLastCard) {
-      // Pin each card except the last one
+  stickyCards.forEach((card, index) => {
+    // Pin all cards except the last one
+    if (index < stickyCards.length - 1) {
       ScrollTrigger.create({
         trigger: card,
-        start: "top 35%",
-        endTrigger: ".features-outro",
-        end: "top 65%",
+        start: "top top",
+        endTrigger: stickyCards[stickyCards.length - 1],
+        end: "top top",
         pin: true,
         pinSpacing: false,
       });
+    }
 
-      // Animate card moving up
-      gsap.to(cardInner, {
-        y: `-${(cards.length - index) * 14}vh`,
-        ease: "none",
-        scrollTrigger: {
-          trigger: card,
-          start: "top 35%",
-          endTrigger: ".features-outro",
-          end: "top 65%",
-          scrub: true,
+    // Apply scale, rotation, and overlay effect when next card arrives
+    if (index < stickyCards.length - 1) {
+      ScrollTrigger.create({
+        trigger: stickyCards[index + 1],
+        start: "top bottom",
+        end: "top top",
+        onUpdate: (self) => {
+          const progress = self.progress;
+          const scale = 1 - progress * 0.25;
+          const rotation = (index % 2 === 0 ? 5 : -5) * progress;
+          const afterOpacity = progress;
+
+          gsap.set(card, {
+            scale: scale,
+            rotation: rotation,
+            "--after-opacity": afterOpacity,
+          });
         },
       });
     }
